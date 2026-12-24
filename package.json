@@ -14,14 +14,14 @@
     "next": "16.2.3"
   },
   "devDependencies": {
-    "typescript": "^6.0.2",
-    "@types/node": "^25.6.0",
-    "@types/react": "^19.2.14",
-    "@types/react-dom": "^19.2.3",
-    "@tailwindcss/postcss": "^4.2.2",
-    "tailwindcss": "^4.2.2",
-    "eslint": "^10.2.0",
+    "typescript": "^6.0.3",
+    "@types/node": "^25.9.13",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@tailwindcss/postcss": "^4.3.5",
+    "tailwindcss": "^4.3.5",
+    "eslint": "^10.17.0",
     "eslint-config-next": "16.2.3",
-    "@eslint/eslintrc": "^3.3.5"
+    "@eslint/eslintrc": "^3.3.7"
   }
 }
