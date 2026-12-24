@@ -3,6 +3,7 @@ import "@/styles/globals.css";
 
  
 import { usePathname } from 'next/navigation'
+import { useRef } from "react";
 
 import Image, { StaticImageData } from "next/image";
 
@@ -15,12 +16,17 @@ import LogoTweast from "@/public/logo/logo_tweast.jpg";
 import LogoGabiholo from "@/public/logo/logo_gabiholo.jpg";
 import LogoLucup from "@/public/logo/logo_lucup.jpg";
 import LogoUndefined from "@/public/logo/logo_undefined.jpg";
+import Calendar from "@/public/assets/calendar.png";
 import Link from "next/link";
+import { Schedule } from "./_components";
 
 
 
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const ref = useRef<HTMLDialogElement>(null);
+  const pathname = usePathname()
+
   return (
     <html lang="en">
       <body className="h-screen bg-neutral-900 text-white">
@@ -70,6 +76,26 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             </div>
           </div>
         </div>
+
+        <div className="absolute left-0 top-0 p-5">
+          <div className="flex items-center justify-center h-52 w-52">
+            <button
+              onClick={() => has_schedule(pathname) ? ref.current?.showModal() : null}
+              className={"w-48 h-48 duration-200 " + (has_schedule(pathname) ? 'animate-wiggle hover:w-52 hover:h-52 cursor-pointer' : 'grayscale opacity-30')}
+            >
+              <Image className="rounded-md" src={Calendar} alt="Calendar" />
+            </button>
+          </div>
+        </div>
+
+
+        <dialog
+          ref={ref}
+          onClick={(e) => e.target === e.currentTarget && ref.current?.close()}
+          className="m-auto rounded-lg backdrop:bg-black/50 bg-white border-2 border-zinc-800"
+        >
+          <Schedule />
+        </dialog>
 
       </body>
     </html>
@@ -269,5 +295,15 @@ const small_skoh_pick = (path: string) => {
           <SmallPic src={LogoSkoh} alt='Skoh&amps;s logo' url='/' />
         </div>
     )
+  }
+}
+
+const has_schedule = (path: string) => {
+  switch (path) {
+    case '/':
+    case '/skoh':
+     return true 
+    default:
+      return false
   }
 }
